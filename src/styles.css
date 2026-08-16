@@ -1,0 +1,387 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system: Black + Crimson Red
+ * Premium / Professional / Developer-focused
+ * All colors use OKLCH.
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ring-offset-background: var(--background);
+
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* =========================================
+     CORE BLACK / RED COLORS
+     ========================================= */
+
+  --background: oklch(0.105 0.008 20);
+  --foreground: oklch(0.975 0.003 20);
+
+  --surface: oklch(0.135 0.012 20);
+
+  --card: oklch(0.155 0.014 20);
+  --card-foreground: oklch(0.975 0.003 20);
+
+  --popover: oklch(0.16 0.016 20);
+  --popover-foreground: oklch(0.975 0.003 20);
+
+  /* Crimson primary */
+  --primary: oklch(0.58 0.235 25);
+  --primary-foreground: oklch(0.99 0.002 20);
+
+  /* Deep crimson secondary */
+  --secondary: oklch(0.45 0.2 25);
+  --secondary-foreground: oklch(0.99 0.002 20);
+
+  /* Dark muted surfaces */
+  --muted: oklch(0.19 0.015 20);
+  --muted-foreground: oklch(0.68 0.018 20);
+
+  --accent: oklch(0.205 0.025 20);
+  --accent-foreground: oklch(0.975 0.003 20);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.99 0.002 20);
+
+  /* Borders */
+  --border: oklch(0.255 0.025 20);
+  --input: oklch(0.255 0.025 20);
+
+  /* Crimson focus ring */
+  --ring: oklch(0.58 0.235 25);
+
+  /* =========================================
+     GRADIENTS
+     ========================================= */
+
+  --gradient-accent: linear-gradient(
+    120deg,
+    oklch(0.58 0.235 25) 0%,
+    oklch(0.48 0.22 20) 100%
+  );
+
+  --gradient-text: linear-gradient(
+    100deg,
+    oklch(0.99 0.002 20) 0%,
+    oklch(0.92 0.025 20) 45%,
+    oklch(0.68 0.21 25) 100%
+  );
+
+  --gradient-card: linear-gradient(
+    145deg,
+    oklch(0.18 0.018 20) 0%,
+    oklch(0.135 0.012 20) 100%
+  );
+
+  /* =========================================
+     SHADOWS
+     ========================================= */
+
+  --shadow-elevated:
+    0 24px 60px -24px oklch(0.02 0.005 20 / 0.95);
+
+  --shadow-glow:
+    0 0 60px -12px oklch(0.58 0.235 25 / 0.45);
+
+  --shadow-red:
+    0 0 40px -10px oklch(0.58 0.235 25 / 0.35);
+
+  --transition-smooth:
+    420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* =========================================
+   BASE
+   ========================================= */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: oklch(0.58 0.235 25 / 0.4);
+    color: oklch(0.99 0.002 20);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================
+   GRADIENT TEXT
+   ========================================= */
+
+@utility text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================
+   SURFACE CARD
+   ========================================= */
+
+@utility surface-card {
+  background-image: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+
+  &:hover {
+    transform: translateY(-4px);
+
+    border-color:
+      oklch(0.58 0.235 25 / 0.48);
+
+    box-shadow:
+      var(--shadow-elevated),
+      0 0 35px -15px oklch(0.58 0.235 25 / 0.25);
+  }
+}
+
+/* =========================================
+   CRIMSON ACCENT BAR
+   ========================================= */
+
+@utility accent-bar {
+  background: var(--gradient-accent);
+}
+
+/* =========================================
+   AMBIENT RED GLOW
+   ========================================= */
+
+@utility ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.3;
+}
+
+/* =========================================
+   REVEAL ANIMATION
+   ========================================= */
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* =========================================
+   FLOATING ANIMATION
+   ========================================= */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* =========================================
+   SLOW ROTATION
+   ========================================= */
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   SOFT PULSE
+   ========================================= */
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* =========================================
+   RED GLOW PULSE
+   ========================================= */
+
+@keyframes red-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 oklch(0.58 0.235 25 / 0);
+  }
+
+  50% {
+    box-shadow:
+      0 0 28px 0 oklch(0.58 0.235 25 / 0.22);
+  }
+}
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+
+@utility animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 5s ease-in-out infinite;
+}
+
+@utility animate-red-glow {
+  animation: red-glow 3s ease-in-out infinite;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.105 0.008 20);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.08 20);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.58 0.235 25);
+}
+
+/* =========================================
+   RED GLOW HELPERS
+   ========================================= */
+
+@utility red-glow {
+  box-shadow:
+    0 0 30px -10px oklch(0.58 0.235 25 / 0.45);
+}
+
+@utility red-border {
+  border-color:
+    oklch(0.58 0.235 25 / 0.45);
+}
+
+/* =========================================
+   RED HOVER
+   ========================================= */
+
+@media (hover: hover) {
+  a:hover {
+    transition:
+      color 250ms ease,
+      border-color 250ms ease;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
